@@ -2,6 +2,13 @@
 
 All notable changes to **Sculpting Framework** are documented in this file. This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.6](https://github.com/mskasal/sculpting-framework/compare/v1.0.5...v1.0.6) (2026-12-10)
+
+
+### Bug Fixes
+
+* remove web addresses and file names from plugin text for directory policy ([#11](https://github.com/mskasal/sculpting-framework/issues/11)) ([62e9bcc](https://github.com/mskasal/sculpting-framework/commit/62e9bccf7aaab823c9fe60ce8f7de3bc2b6e0372))
+
 ## [1.0.5](https://github.com/mskasal/sculpting-framework/compare/v1.0.4...v1.0.5) (2026-12-10)
 
 
