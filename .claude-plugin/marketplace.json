@@ -10,7 +10,7 @@
       "name": "sculpting-framework",
       "source": "./plugins/sculpting-framework",
       "description": "Tool-agnostic, end-to-end Product Engineer operating framework: turn ambiguous problems into aligned, scoped, implementation-ready vertical slices (Block → Rough Cut → Detail → Polish).",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "license": "PolyForm-Shield-1.0.0"
     }
   ]
