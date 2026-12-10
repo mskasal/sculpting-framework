@@ -73,21 +73,22 @@ Like sculpting a block of stone, software delivery is not waterfall — it is **
 Sculpting follows the open **`SKILL.md`** and marketplace plugin standards, so it works out of the box across major AI coding environments.
 
 ### Antigravity
-Clone or copy this repository into your Antigravity plugins directory:
+Clone this repository and install the plugin folder:
 ```bash
-git clone https://github.com/mskasal/sculpting-framework.git ~/.gemini/config/plugins/sculpting-framework
+git clone https://github.com/mskasal/sculpting-framework.git
+agy plugin install ./sculpting-framework/plugins/sculpting-framework
 ```
-*(Antigravity reads the root `plugin.json` and `skills/*/SKILL.md` automatically.)*
+*(Antigravity reads `plugins/sculpting-framework/.antigravity-plugin/plugin.json` and its `skills/*/SKILL.md`.)*
 
 ### Claude Code
-Install directly as a Claude Code plugin marketplace repository:
+Add it from the Claude plugin directory, or install it from this repository's marketplace:
 ```bash
 /plugin marketplace add mskasal/sculpting-framework
 /plugin install sculpting-framework@sculpting-framework-marketplace
 ```
 
 ### Cursor / Codex / Other `SKILL.md` Agents
-Install via `skills` CLI or copy the `skills/` directory into `.cursor/skills/` or `.claude/skills/`:
+Install via `skills` CLI or copy `plugins/sculpting-framework/skills/` into `.cursor/skills/` or `.claude/skills/`:
 ```bash
 npx skills add mskasal/sculpting-framework
 ```

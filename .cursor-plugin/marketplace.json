@@ -1,0 +1,13 @@
+{
+  "name": "sculpting-framework-marketplace",
+  "owner": {
+    "name": "Samed Kasal"
+  },
+  "plugins": [
+    {
+      "name": "sculpting-framework",
+      "source": "./plugins/sculpting-framework",
+      "description": "End-to-end Product Engineer framework: turn ambiguous problems into aligned, scoped, implementation-ready vertical slices (Block → Rough Cut → Detail → Polish)."
+    }
+  ]
+}

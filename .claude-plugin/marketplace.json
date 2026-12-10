@@ -1,5 +1,6 @@
 {
   "name": "sculpting-framework-marketplace",
+  "description": "Sculpting Framework: a Product Engineer operating framework packaged as agent skills.",
   "owner": {
     "name": "Samed Kasal",
     "url": "https://github.com/mskasal"
@@ -7,7 +8,7 @@
   "plugins": [
     {
       "name": "sculpting-framework",
-      "source": "./",
+      "source": "./plugins/sculpting-framework",
       "description": "Tool-agnostic, end-to-end Product Engineer operating framework: turn ambiguous problems into aligned, scoped, implementation-ready vertical slices (Block → Rough Cut → Detail → Polish).",
       "version": "1.0.3",
       "license": "PolyForm-Shield-1.0.0"
