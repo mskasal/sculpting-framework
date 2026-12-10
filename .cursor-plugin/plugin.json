@@ -1,6 +1,6 @@
 {
   "name": "sculpting-framework",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "End-to-end Product Engineer framework: turn ambiguous problems into aligned, scoped, implementation-ready vertical slices (Block → Rough Cut → Detail → Polish).",
   "author": {
     "name": "Samed Kasal"

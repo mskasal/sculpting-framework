@@ -2,6 +2,13 @@
 
 All notable changes to **Sculpting Framework** are documented in this file. This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.2](https://github.com/mskasal/sculpting-framework/compare/v1.0.1...v1.0.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* move plugin icon to .claude-plugin/icon.png for directory review ([#3](https://github.com/mskasal/sculpting-framework/issues/3)) ([dd73313](https://github.com/mskasal/sculpting-framework/commit/dd73313a30e9d9182c93c54d8ca6f64b7d3b2970))
+
 ## [1.0.1] - 2026-11-22
 
 Refinements discovered during the first live end-to-end build using the installed `SKILL.md` plugin.
