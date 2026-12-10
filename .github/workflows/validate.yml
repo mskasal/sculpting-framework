@@ -30,8 +30,8 @@ jobs:
               print("ERROR: Manifest versions are out of sync:", versions)
               sys.exit(1)
 
-          logo = root / p_root["logo"]
-          if not logo.is_file():
+          logo = p_root["logo"]
+          if not logo.startswith("https://") and not (root / logo).is_file():
               print(f"ERROR: Logo not found at {logo}")
               sys.exit(1)
 
