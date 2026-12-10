@@ -17,25 +17,42 @@ jobs:
           import json, pathlib, sys
 
           root = pathlib.Path(".")
-          p_root = json.loads((root / "plugin.json").read_text())
-          p_claude = json.loads((root / ".claude-plugin/plugin.json").read_text())
+          plugin = root / "plugins/sculpting-framework"
+          p_ag = json.loads((plugin / ".antigravity-plugin/plugin.json").read_text())
+          p_claude = json.loads((plugin / ".claude-plugin/plugin.json").read_text())
+          p_cursor = json.loads((plugin / ".cursor-plugin/plugin.json").read_text())
           p_mkt = json.loads((root / ".claude-plugin/marketplace.json").read_text())
+          p_cmkt = json.loads((root / ".cursor-plugin/marketplace.json").read_text())
 
           versions = {
-              "plugin.json": p_root["version"],
+              ".antigravity-plugin/plugin.json": p_ag["version"],
               ".claude-plugin/plugin.json": p_claude["version"],
+              ".cursor-plugin/plugin.json": p_cursor["version"],
               ".claude-plugin/marketplace.json": p_mkt["plugins"][0]["version"],
           }
           if len(set(versions.values())) != 1:
               print("ERROR: Manifest versions are out of sync:", versions)
               sys.exit(1)
 
-          logo = p_root["logo"]
-          if not logo.startswith("https://") and not (root / logo).is_file():
-              print(f"ERROR: Logo not found at {logo}")
-              sys.exit(1)
+          for name, mkt in ((".claude-plugin", p_mkt), (".cursor-plugin", p_cmkt)):
+              src = root / mkt["plugins"][0]["source"]
+              if not (src / ".claude-plugin/plugin.json").is_file():
+                  print(f"ERROR: {name}/marketplace.json source does not point at the plugin folder: {src}")
+                  sys.exit(1)
 
-          skills = sorted((root / "skills").glob("*/SKILL.md"))
+          # The directory scans the whole plugin folder: keep it free of images/fonts and of
+          # files other than manifests, README, LICENSE and skills.
+          blocked = [f for f in plugin.rglob("*") if f.is_file() and f.suffix.lower() in
+                     {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".eot"}]
+          if blocked:
+              print("ERROR: Images or fonts inside the plugin folder:", blocked)
+              sys.exit(1)
+          for req in ("README.md", "LICENSE"):
+              if not (plugin / req).is_file():
+                  print(f"ERROR: {req} missing in plugin folder")
+                  sys.exit(1)
+
+          skills = sorted((plugin / "skills").glob("*/SKILL.md"))
           if not skills:
               print("ERROR: No SKILL.md files found")
               sys.exit(1)
@@ -50,5 +67,5 @@ jobs:
                   print(f"ERROR: Missing name or description in {skill}")
                   sys.exit(1)
 
-          print(f"OK: version={p_root['version']}, skills={len(skills)}, logo={logo}")
+          print(f"OK: version={p_claude['version']}, skills={len(skills)}")
           PY

@@ -10,12 +10,12 @@
       "extra-files": [
         {
           "type": "json",
-          "path": "plugin.json",
+          "path": "plugins/sculpting-framework/.antigravity-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": ".claude-plugin/plugin.json",
+          "path": "plugins/sculpting-framework/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
@@ -25,7 +25,7 @@
         },
         {
           "type": "json",
-          "path": ".cursor-plugin/plugin.json",
+          "path": "plugins/sculpting-framework/.cursor-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {

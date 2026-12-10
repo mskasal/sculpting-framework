@@ -1,5 +1,4 @@
 {
-  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "sculpting-framework",
   "displayName": "Sculpting Framework",
   "version": "1.0.3",
@@ -11,7 +10,6 @@
   "repository": "https://github.com/mskasal/sculpting-framework",
   "homepage": "https://sculpting.dev",
   "license": "PolyForm-Shield-1.0.0",
-  "logo": "https://sculpting.dev/icon.png",
   "keywords": [
     "product-engineer",
     "product-discovery",
