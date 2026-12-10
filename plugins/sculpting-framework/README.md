@@ -27,12 +27,8 @@ Small tasks take a **Fast-Track** path: three questions, a one-line No-Go, a sin
 
 Ask your agent to sculpt something, for example: "Let's sculpt a new feature: enterprise customers need Net-30 invoicing with EU VAT reverse-charge."
 
-On the first run, `sculpting` asks four short questions and writes a workspace Context Layer file, `sculpting.context.md`, with team owners, veto holders, the escalation owner, the tools you use and your red lines. It then triages the request into Fast-Track or the four stages and walks you through each gate.
+On the first run, `sculpting` asks four short questions and saves your answers as the workspace Context Layer: team owners, veto holders, the escalation owner, the tools you use and your red lines. It then triages the request into Fast-Track or the four stages and walks you through each gate.
 
-## What it runs and accesses
+## What it reads, writes and sends
 
-The skills are plain Markdown instructions. The plugin ships no scripts, hooks or MCP servers and installs nothing. It writes `sculpting.context.md` in your workspace after you answer the first-run questions, and keeps the plan either in a tool you already connected (such as Notion, Linear, Jira, Slack or GitHub, through your own MCP connections) or, in manual mode, in a single local file such as `docs/sculpt-<slug>.md`. It sends nothing anywhere you have not connected yourself.
-
-## License
-
-PolyForm Shield 1.0.0. Copyright © 2026 Samed Kasal. Free to use personally and inside your team; packaging or reselling it as a competing commercial product or service needs a separate commercial license.
+The skills are plain Markdown instructions, with no code of their own. After the first-run questions, Sculpting saves the Context Layer, including the names of team owners and veto holders, as a file in your workspace. It keeps each plan either in a tool you already connected yourself, such as Notion, Linear, Jira, Slack or GitHub, or in one local document in your workspace. It sends nothing to any service you have not connected yourself.
