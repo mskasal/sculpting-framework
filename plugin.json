@@ -11,7 +11,7 @@
   "repository": "https://github.com/mskasal/sculpting-framework",
   "homepage": "https://sculpting.dev",
   "license": "PolyForm-Shield-1.0.0",
-  "logo": "assets/icon.png",
+  "logo": ".claude-plugin/icon.png",
   "keywords": [
     "product-engineer",
     "product-discovery",
