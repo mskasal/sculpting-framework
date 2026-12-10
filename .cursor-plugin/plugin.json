@@ -17,5 +17,5 @@
     "vertical-slicing",
     "agent-skills"
   ],
-  "logo": "assets/icon.png"
+  "logo": ".claude-plugin/icon.png"
 }
