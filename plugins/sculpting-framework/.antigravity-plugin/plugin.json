@@ -4,11 +4,8 @@
   "version": "1.0.5",
   "description": "End-to-end Product Engineer framework: turn ambiguous problems into aligned, scoped, implementation-ready vertical slices (Block → Rough Cut → Detail → Polish).",
   "author": {
-    "name": "Samed Kasal",
-    "url": "https://github.com/mskasal"
+    "name": "Samed Kasal"
   },
-  "repository": "https://github.com/mskasal/sculpting-framework",
-  "homepage": "https://sculpting.dev",
   "license": "PolyForm-Shield-1.0.0",
   "keywords": [
     "product-engineer",
@@ -21,7 +18,7 @@
   ],
   "suggestedPrompts": [
     "Start sculpting a new feature from this rough idea",
-    "Run a Rough Cut with options, No-Go/Deferred split, and sign-off table",
+    "Do a Rough Cut with options, No-Go/Deferred split, and sign-off table",
     "Break this approved RFC into conflict-free vertical slices for Detail"
   ]
 }

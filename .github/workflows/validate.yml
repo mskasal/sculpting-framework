@@ -72,6 +72,29 @@ jobs:
                   print(f"ERROR: {req} missing in plugin folder")
                   sys.exit(1)
 
+          # Directory text policy: no web addresses, file names that look like domains,
+          # install/download wording or shell commands in the plugin README or manifests.
+          # Only author.url and homepage in .claude-plugin/plugin.json may hold a URL.
+          import re
+          bad = re.compile(r"https?://|www\.|\b[\w-]+\.(md|json|io|dev|com|ai|org|net|sh|yml|yaml|toml)\b|"
+                           r"\b(install\w*|download\w*|npm|npx|pip|uvx|bunx|yarn|pnpm|curl|wget|git clone)\b|\$[A-Z{]|<[a-z]", re.I)
+          readme_hits = [(n, l) for n, l in enumerate((plugin / "README.md").read_text().splitlines(), 1) if bad.search(l)]
+          if readme_hits:
+              print("ERROR: plugin README has text the directory refuses:", readme_hits); sys.exit(1)
+          def urls(o, path=""):
+              if isinstance(o, dict):
+                  for k, val in o.items(): yield from urls(val, f"{path}.{k}")
+              elif isinstance(o, list):
+                  for i, val in enumerate(o): yield from urls(val, f"{path}[{i}]")
+              elif isinstance(o, str) and re.search(r"https?://|www\.", o):
+                  yield path
+          for name, man, allowed in ((".claude-plugin", p_claude, {".author.url", ".homepage"}),
+                                     (".cursor-plugin", p_cursor, set()),
+                                     (".antigravity-plugin", p_ag, set())):
+              extra_urls = set(urls(man)) - allowed
+              if extra_urls or "repository" in man:
+                  print(f"ERROR: {name}/plugin.json has URL fields the directory refuses:", extra_urls or {"repository"}); sys.exit(1)
+
           skills = sorted((plugin / "skills").glob("*/SKILL.md"))
           if not skills:
               print("ERROR: No SKILL.md files found")
