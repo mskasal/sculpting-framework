@@ -76,26 +76,40 @@ Like sculpting a block of stone, software delivery is not waterfall — it is **
 
 Sculpting follows the open **`SKILL.md`** and marketplace plugin standards, so it works out of the box across major AI coding environments.
 
+The commands below use the `release` branch, which always holds the latest published version.
+
 ### Antigravity
 Clone this repository and install the plugin folder:
 ```bash
-git clone https://github.com/mskasal/sculpting-framework.git
+git clone -b release https://github.com/mskasal/sculpting-framework.git && \
 agy plugin install ./sculpting-framework/plugins/sculpting-framework
 ```
-*(Antigravity reads `plugins/sculpting-framework/.antigravity-plugin/plugin.json` and its `skills/*/SKILL.md`.)*
+To update, refresh the clone first, then install again:
+```bash
+git -C sculpting-framework fetch origin && git -C sculpting-framework checkout release && \
+git -C sculpting-framework pull && agy plugin install ./sculpting-framework/plugins/sculpting-framework
+```
 
 ### Claude Code
 Add it from the Claude plugin directory, or install it from this repository's marketplace:
 ```bash
-/plugin marketplace add mskasal/sculpting-framework
+/plugin marketplace add mskasal/sculpting-framework#release
 /plugin install sculpting-framework@sculpting-framework-marketplace
 ```
 
-### Cursor / Codex / Other `SKILL.md` Agents
+### Codex
+```bash
+codex plugin marketplace add mskasal/sculpting-framework --ref release
+codex plugin add sculpting-framework@sculpting-framework-marketplace
+```
+To update, run `codex plugin marketplace upgrade`.
+
+### Cursor / Other `SKILL.md` Agents
 Install via `skills` CLI or copy `plugins/sculpting-framework/skills/` into `.cursor/skills/` or `.claude/skills/`:
 ```bash
-npx skills add mskasal/sculpting-framework
+npx skills add mskasal/sculpting-framework#release
 ```
+To update, run `npx skills update`.
 
 ---
 
