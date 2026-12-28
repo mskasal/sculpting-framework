@@ -2,6 +2,13 @@
 
 All notable changes to **Sculpting Framework** are documented in this file. This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.2](https://github.com/mskasal/sculpting-framework/compare/v1.1.1...v1.1.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* restore the two lines that made the Claude directory refuse the update, so 1.1 can go live there ([#17](https://github.com/mskasal/sculpting-framework/issues/17)) ([ded701c](https://github.com/mskasal/sculpting-framework/commit/ded701c5929cb4908726d92cc063ac5e0f56e672))
+
 ## [1.1.1](https://github.com/mskasal/sculpting-framework/compare/v1.1.0...v1.1.1) (2026-12-28)
 
 
