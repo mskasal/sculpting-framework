@@ -1,5 +1,7 @@
 # Sculpting — Product Engineer Framework (v1.0)
 
+> **Kept as a record of v1.0.** The current rules are in the [skills](../plugins/sculpting-framework/skills), which have changed since.
+
 > **Purpose:** A tool-agnostic, end-to-end operating framework for Product Engineers to take an ambiguous problem or feature request, progressively increase resolution, align with the right stakeholders, plan parallel execution, and hand off clean vertical slices to implementation.
 
 ---
