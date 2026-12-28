@@ -16,7 +16,7 @@ Sculpting turns ambiguous problems into aligned, scoped, implementation-ready ve
 - **Keep the plan short:** Say each thing once. Check gates, do not copy them into the plan. Leave out sections that do not apply.
 
 ## Step 0: Context Layer Check (First-Time Onboarding)
-Check if the workspace has a `sculpting.context.md`. If missing, ask 4 brief questions once and save it:
+Check if the workspace has a `sculpting.context.md` file. If missing, ask 4 brief questions once and save it:
 1. **Product & Architecture:** Main services/repos and known domain constraints (data model limits, current RBAC, critical tech debt).
 2. **Team, Veto & Escalation Map:** Key owners (PM, Design, Backend/Infra, Security/Legal), who holds veto power, **escalation / tie-breaker owner**, and baseline quarterly capacity.
 3. **Tool Adapters:** Docs hub, issue tracker, chat channel, repos, and coding/review skills (or `manual`).
