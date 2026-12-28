@@ -11,6 +11,7 @@ Sculpting turns ambiguous problems into aligned, scoped, implementation-ready ve
 - **Zero meta-jargon in team messages:** Never mention "Triage", "Block gate", "SSoT", or template names in outgoing stakeholder messages. They only see clear questions, realistic options, and decisions.
 - **Tool-agnostic adapters:** Use whatever the Context Layer configures (MCP, webhooks/CLI, or manual prompts to the engineer).
 - **Hard Vetoes (Red Lines) are non-negotiable:** Red lines from the Context Layer are never negotiated via variations; exceptions go to the escalation owner.
+- **Never auto-send:** Every outgoing message is a draft for the engineer to send or approve.
 - **Meetings are last resort:** Default to async.
 - **Keep the plan short:** Say each thing once. Check gates, do not copy them into the plan. Leave out sections that do not apply.
 
@@ -24,10 +25,9 @@ Check if the workspace has a `sculpting.context.md`. If missing, ask 4 brief que
 - **Git & Manual-Mode Policy:** In public/open-source repos, keep `sculpting.context.md` local (add to `.gitignore` or `.git/info/exclude`) unless the team wants it shared. In `manual` mode without a docs hub, keep the SSoT doc in `docs/sculpt-<slug>.md` or in-thread.
 
 ## Step 1: Internal Triage (Do Not Send to Stakeholders)
-Classify the incoming request using 3 questions:
-1. **Uncertainty:** Clear / Partially ambiguous / Wide open?
-2. **Blast Radius:** Single service & team / Multi-service or multi-team / Greenfield?
-3. **Nature of Work:** New value, a trial, a redesign or rewrite of something live, or a technical/platform bet?
+Classify the incoming request using 2 questions:
+1. **Blast Radius:** Single service & team / Multi-service or multi-team / Greenfield?
+2. **Nature of Work:** New value, a trial, a redesign or rewrite of something live, or a technical/platform bet?
 
 | Work Type | Path |
 | :--- | :--- |
@@ -36,23 +36,23 @@ Classify the incoming request using 3 questions:
 | **3. Cross-Cutting Feature** | 4 stages, heaviest on Rough Cut & Detail |
 | **4. 0-to-1** | 4 stages, heaviest on Block |
 | **5. Technical / Platform Bet** | 4 stages, business case in Block, migration/rollback in Rough Cut |
-| **6. Trial (POC)** | First: which one question, and what result answers it? Light Detail. Changes to the numbers and rules being tried are just made, no paperwork; work that does not serve the question is parked |
-| **7. Renewal (Revamp)** | First: what must stay the same? Before designing, list every current function with its new place, or who decided to drop it. A changed flow is separate work |
+| **6. Trial (POC)** | Block: which one question, and what result answers it? Rough Cut only for options or outside services. Then one slice, no rollout or migration plan. Changes to the numbers and rules being tried are just made, no paperwork; work that does not serve the question is parked |
+| **7. Renewal (Revamp)** | 4 stages. Block: what must stay the same? Rough Cut: list every current function with its new place, or who decided to drop it, plus migration/rollback. A changed flow gets its own decision and slice |
 
-**One person decides and builds?** Skip the Sign-off Log, capacity confirmations and meeting fallback. A decision written on the card is the approval.
+**One person decides and builds?** Skip the Sign-off Log, capacity confirmations and meeting fallback. A decision they make is the approval, written on the card or ticket. Put the open questions to them directly.
 
 ## Fast-Track Rule (Micro-Feature / Tweak)
-- **Skip:** `Living State Card`, `Unknowns List`, separate `Block Brief` / `RFC`, Sign-off table, State Machine table, Spike Summary, and Capacity–Parallelism Check.
-- **Execute:** Send one short async message combining **max 3 questions** (stating which decision each answer changes) + **1-line No-Go**. Silence is not approval. Once approved in-thread, write a single **Vertical Slice Ticket** (Scope + No-Go + Rollback + Testable AC) as the SSoT and jump straight to `sculpting-polish`.
+- **Skip:** The card, the Unknowns List and every stage before `sculpting-polish`.
+- **Execute:** Draft one short async message combining **max 3 questions** (stating which decision each answer changes) + **1-line No-Go**. Silence is not approval. Once approved in-thread, write a single **Vertical Slice Ticket** (Scope + any existing flow or user it affects + No-Go + Rollback + Testable AC) as the SSoT and jump straight to `sculpting-polish`.
 - **Escalation Valve:** If discovery uncovers cross-service dependencies, a new vendor/GDPR issue, or >1 decision maker in conflict, abort Fast-Track and upgrade to **Focused Feature**.
 
 ## Minimal Recovery Protocol (Delay, Reversal, Pause & Handoff)
 - **Living State Card (SSoT):** Pinned at the top of the project doc (max 10–15 lines, fields in `sculpting-block`). In chat, share only a link or a 1-line delta. Once building starts, the issue tracker or PRs hold progress; the card changes only when direction, No-Go or a decision changes.
-- **Delayed Stakeholder (`Assumption + Expiry`):** Log one assumption + expiry date in the Unknowns List. Proceed only on reversible (*no-regret*) work; lock irreversible investments (infra, vendors, migrations). Define what happens at expiry (*assumption locks* or *25-min fallback*).
+- **Delayed Stakeholder (`Assumption + Expiry`):** Log one assumption + expiry date in the Unknowns List. Proceed only on reversible (*no-regret*) work; hold irreversible investments (infra, vendors, migrations). Define what happens at expiry (*assumption stands* or *25-min fallback*). Silence never approves a sign-off or red line.
 - **Pivot, 5+ Day Pause, or Owner Handoff (`Delta & Sign-off Reset`):** Never rewrite the RFC from scratch. Append a short **Change Delta** (what changed + timeline/capacity impact) to the card, mark the replaced text in the plan itself as superseded, and reset affected stakeholders' or incoming owners' approvals and FTE commitments to `Re-confirm` *(approvals never transfer across owners)*.
 
 ## Stage Routing
 - Just starting → load `sculpting-block`
-- Problem clear → load `sculpting-rough-cut`
-- Direction and scope locked → load `sculpting-detail`
-- Slices approved → load `sculpting-polish`
+- Block gate passed → load `sculpting-rough-cut`
+- Rough Cut gate passed → load `sculpting-detail`
+- Detail gate passed, or Fast-Track ticket approved → load `sculpting-polish`
