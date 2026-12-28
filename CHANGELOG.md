@@ -2,6 +2,15 @@
 
 All notable changes to **Sculpting Framework** are documented in this file. This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.1](https://github.com/mskasal/sculpting-framework/compare/v1.1.0...v1.1.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* explain how to update in Antigravity, Codex and the skills CLI ([f5c1f9e](https://github.com/mskasal/sculpting-framework/commit/f5c1f9e049b289ccf40dd5f20fa427960751ccc3))
+* install from the release branch, so an unreleased or old version is never installed ([#15](https://github.com/mskasal/sculpting-framework/issues/15)) ([f5c1f9e](https://github.com/mskasal/sculpting-framework/commit/f5c1f9e049b289ccf40dd5f20fa427960751ccc3))
+* reword one sentence so the context file name does not read as a web address ([f5c1f9e](https://github.com/mskasal/sculpting-framework/commit/f5c1f9e049b289ccf40dd5f20fa427960751ccc3))
+
 ## [1.1.0](https://github.com/mskasal/sculpting-framework/compare/v1.0.6...v1.1.0) (2026-12-28)
 
 
