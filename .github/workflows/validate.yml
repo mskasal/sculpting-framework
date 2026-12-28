@@ -110,6 +110,19 @@ jobs:
                   print(f"ERROR: Missing name or description in {skill}")
                   sys.exit(1)
 
+          # The directory refuses an update ("Names a new web address") when a line it adds or
+          # changes holds a dotted name, because .md is also a web domain ending. The address does
+          # not have to be new: v1.1.0 and v1.1.1 were refused for rewording lines around names that
+          # were already live. These two lines are live word for word; do not edit them.
+          import hashlib
+          live_lines = {"ecf5eb7de3d5bef6", "fb48ae68d19b1846"}
+          address = re.compile(r"https?:|www\.|@\w|[\w>-]\.[a-z]{2,}|(?<!\w)\.[a-z]{2,}", re.I)
+          for skill in skills:
+              for n, line in enumerate(skill.read_text().splitlines(), 1):
+                  if address.search(line) and hashlib.sha256(line.encode()).hexdigest()[:16] not in live_lines:
+                      print(f"ERROR: {skill}:{n} has text the directory reads as a new web address: {line}")
+                      sys.exit(1)
+
           # The framework may not grow: the five skills together stay at the size of v1.0.
           # Tokens made only of symbols such as a dash or an arrow are not counted.
           words = sum(any(c.isascii() for c in w) for s in skills for w in s.read_text().split())
