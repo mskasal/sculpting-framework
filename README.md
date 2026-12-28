@@ -33,12 +33,12 @@ Like sculpting a block of stone, software delivery is not waterfall — it is **
             ▼   1. BLOCK       — Problem without solution words, cost of inaction,
             │                    Template 1 Async Discovery Pings, Living State Card
             ▼   2. ROUGH CUT   — Realistic options (Anti-Strawman), No-Go vs. Deferred,
-            │                    Pre-Detail Spike (Template 5), Vendor/DPA Gate,
+            │                    Pre-Detail Spike (Template 5), Outside Rules Gate,
             │                    Business Rules (Template 3) & Sign-off Lock (Template 2)
             ▼   3. DETAIL      — Codebase-grounded contracts, Vertical Slices (Template 4),
             │                    Conflict-free parallelism & 1-line capacity confirmations
             ▼   4. POLISH      — Handoff to coding/TDD/review skills, No-Go scope brake,
-                                 progressive rollout, release comms & impact closure
+                                 progressive rollout, release comms & closing note
 ```
 
 ---
@@ -52,7 +52,11 @@ Like sculpting a block of stone, software delivery is not waterfall — it is **
   - **Assumption + Expiry:** Unblock delayed stakeholders on *no-regret* work while locking irreversible investments.
   - **Delta & Sign-off Reset:** Handle pivots, 5+ day pauses, or owner handoffs with a concise delta — never rewrite the RFC.
 - **Tool-Agnostic Core:** Works with MCP-connected tools (Notion, Linear, Jira, Slack, GitHub), webhooks/CLI, or plain manual handoffs via a one-time **Context Layer**.
-- **Empirically Stress-Tested:** Validated across **7 multi-agent simulations** covering cross-team billing, SSO/RBAC compliance, GDPR data residency, chaos disruptions, veto deadlocks, 1-day micro-features, and an A/B regression test ([see validation log](docs/simulations.md)).
+- **Product Impact First:** Before any solution, the plan asks which users, existing flows and features the change affects, and each option is compared on it.
+- **Unknowns List:** Every open question and assumption sits in one list, each marked known, decided, closing in a slice, or accepted as a risk. An outside service counts as known only after a real call.
+- **Trials and Revamps:** A trial starts from one question and the result that answers it. A revamp starts from what must stay the same.
+- **Light for One Person:** When one person decides and builds, sign-off logs, capacity confirmations and the meeting fallback are skipped.
+- **Empirically Stress-Tested:** v1.0 went through **7 multi-agent simulations**, and v1.1 was compared with v1.0 across **11 more scenarios** ([see validation log](docs/simulations.md), including what did not work).
 
 ---
 
@@ -62,9 +66,9 @@ Like sculpting a block of stone, software delivery is not waterfall — it is **
 | :--- | :--- | :--- |
 | **`sculpting`** | Orchestrator | First-time Context Layer onboarding, Triage, Fast-Track, Minimal Recovery Protocol, and stage routing |
 | **`sculpting-block`** | Stage 1 — Block | Solution-free problem framing, Living State Card initialization, and Template 1 Async Discovery Pings |
-| **`sculpting-rough-cut`** | Stage 2 — Rough Cut | Realistic options, Hard No-Go vs. Deferred, Vendor/DPA gate, Pre-Detail Spike (Template 5), Templates 2 & 3, and 25-min Meeting Fallback |
+| **`sculpting-rough-cut`** | Stage 2 — Rough Cut | Realistic options, Hard No-Go vs. Deferred, Outside Rules Gate, Pre-Detail Spike (Template 5), Templates 2 & 3, and 25-min Meeting Fallback |
 | **`sculpting-detail`** | Stage 3 — Detail | Codebase-grounded contracts, Template 4 Vertical Slices, single-owner parallelism check, and 1-line capacity confirmations |
-| **`sculpting-polish`** | Stage 4 — Polish | Handoff to coding/review skills, No-Go scope brake, rollout/telemetry verification, release comms, and impact closure |
+| **`sculpting-polish`** | Stage 4 — Polish | Handoff to coding/review skills, No-Go scope brake, rollout verification, release comms, and closing note |
 
 ---
 
@@ -105,8 +109,14 @@ npx skills add mskasal/sculpting-framework
 ---
 
 ## Documentation
-- [Sculpting Framework v1.0 Specification](docs/framework-v1.0.md)
-- [Empirical Validation Log (7 Simulations)](docs/simulations.md)
+- The current rules are the five [skills](plugins/sculpting-framework/skills) themselves.
+- [Empirical Validation Log](docs/simulations.md)
+- [Sculpting Framework v1.0 Specification](docs/framework-v1.0.md) (kept as a record)
+
+## How the Framework Stays Small
+1. A new rule comes only from a gap seen in real work.
+2. The five skills together stay at or under 2,428 words, the size of v1.0. Adding means making room. CI checks this.
+3. A new rule that changes no decision in the next three projects is removed.
 
 ## License
 [PolyForm Shield 1.0.0](LICENSE) — Copyright © 2026 [Samed Kasal](https://github.com/mskasal).  

@@ -110,5 +110,11 @@ jobs:
                   print(f"ERROR: Missing name or description in {skill}")
                   sys.exit(1)
 
-          print(f"OK: version={p_claude['version']}, skills={len(skills)}")
+          # The framework may not grow: the five skills together stay at the size of v1.0.
+          # Tokens made only of symbols such as a dash or an arrow are not counted.
+          words = sum(any(c.isascii() for c in w) for s in skills for w in s.read_text().split())
+          if words > 2428:
+              print(f"ERROR: skills total {words} words; the limit is 2428. Remove something to make room."); sys.exit(1)
+
+          print(f"OK: words={words}, version={p_claude['version']}, skills={len(skills)}")
           PY
